@@ -18,7 +18,7 @@ function ProductionCard({
   const showImage = Boolean(item.imageUrl) && !imgFailed;
 
   const cardInner = (
-    <div className="relative w-full h-full rounded-[20px] overflow-hidden border border-[#D4AF37]/20 bg-[#110F0C] flex flex-col justify-between transition-all duration-200 group-hover:border-[#D4AF37]/48">
+    <div className="relative w-full h-full rounded-[20px] overflow-hidden border border-[#B88D2E]/30 bg-white shadow-[0_10px_24px_-14px_rgba(124,87,16,0.24)] flex flex-col justify-between transition-all duration-200 group-hover:border-[#9A6E18]/55">
       {showImage ? (
         <>
           <img
@@ -34,7 +34,7 @@ function ProductionCard({
           />
         </>
       ) : (
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_26%,rgba(212,175,55,0.12),rgba(13,11,9,0.98)_72%)] flex flex-col items-center justify-center gap-2 text-[#D4AF37]/60">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_26%,rgba(201,157,54,0.14),rgba(255,255,255,0.98)_72%)] flex flex-col items-center justify-center gap-2 text-[#9A6E18]">
           <ImageIcon className="w-6 h-6" strokeWidth={1.3} aria-hidden="true" />
         </div>
       )}
@@ -56,7 +56,7 @@ function ProductionCard({
   );
 
   const classes =
-    'group block snap-start shrink-0 w-[162px] aspect-[3/4] rounded-[20px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]';
+    'group block snap-start shrink-0 w-[162px] aspect-[3/4] rounded-[20px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A87B1E]';
 
   if (!item.postUrl) {
     return (
@@ -90,7 +90,7 @@ export function ProductionsSection({
     <section id="producoes" className="pt-7 pb-8">
       <div className="flex items-end justify-between gap-4 mb-5">
         <h2 className="leading-[1.1] text-balance">
-          <span className="font-sans text-[18px] font-light tracking-[0.03em] text-[#F7F3EA]">
+          <span className="font-sans text-[18px] font-light tracking-[0.03em] text-[#211B14]">
             {section.titlePrefix}{' '}
           </span>
           <span className="font-serif italic text-[30px] font-medium tracking-[0.015em] gold-text-gradient">
@@ -103,19 +103,19 @@ export function ProductionsSection({
             href={section.viewAllHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 whitespace-nowrap min-h-[36px] inline-flex items-center gap-0.5 text-[12.5px] font-medium text-[#E6C976] hover:text-[#F5E1A4] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded-md px-1"
+            className="shrink-0 whitespace-nowrap min-h-[36px] inline-flex items-center gap-0.5 text-[12.5px] font-semibold text-[#8A6314] hover:text-[#6E4D0D] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A87B1E] rounded-md px-1"
           >
             <span>{section.viewAllLabel}</span>
-            <ChevronRight className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+            <ChevronRight className="w-3.5 h-3.5" strokeWidth={2.2} aria-hidden="true" />
           </a>
         ) : (
           <button
             type="button"
             onClick={() => onUnconfiguredClick(section.viewAllLabel)}
-            className="shrink-0 whitespace-nowrap min-h-[36px] inline-flex items-center gap-0.5 text-[12.5px] font-medium text-[#E6C976] hover:text-[#F5E1A4] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded-md px-1"
+            className="shrink-0 whitespace-nowrap min-h-[36px] inline-flex items-center gap-0.5 text-[12.5px] font-semibold text-[#8A6314] hover:text-[#6E4D0D] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A87B1E] rounded-md px-1"
           >
             <span>{section.viewAllLabel}</span>
-            <ChevronRight className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+            <ChevronRight className="w-3.5 h-3.5" strokeWidth={2.2} aria-hidden="true" />
           </button>
         )}
       </div>

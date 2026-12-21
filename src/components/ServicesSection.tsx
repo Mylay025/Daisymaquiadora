@@ -25,11 +25,11 @@ function ServiceCard({
 
   const inner = (
     <>
-      <div className="w-8 h-8 rounded-[10px] bg-[#D4AF37]/10 border border-[#D4AF37]/22 flex items-center justify-center text-[#E6C976] transition-transform duration-200 group-hover:-translate-y-0.5 shrink-0">
+      <div className="w-8 h-8 rounded-[10px] bg-[#C99D36]/12 border border-[#B88D2E]/26 flex items-center justify-center text-[#8A6314] transition-transform duration-200 group-hover:-translate-y-0.5 shrink-0">
         <ServiceIcon name={service.icon} className="w-[16px] h-[16px]" />
       </div>
 
-      <span className="mt-2.5 flex-1 flex items-center justify-center text-[11.5px] leading-[1.3] font-medium tracking-[0.01em] text-[#F2ECE0] text-center text-balance">
+      <span className="mt-2.5 flex-1 flex items-center justify-center text-[11.5px] leading-[1.3] font-medium tracking-[0.01em] text-[#211B14] text-center text-balance">
         {service.label}
       </span>
 
@@ -37,15 +37,15 @@ function ServiceCard({
         <>
           <span
             aria-hidden="true"
-            className="w-7 h-px bg-[#D4AF37]/22 my-2 shrink-0"
+            className="w-7 h-px bg-[#B88D2E]/28 my-2 shrink-0"
           />
           <div className="flex flex-col items-center gap-0.5 shrink-0">
             {service.pricePrefix && (
-              <span className="text-[10px] leading-none font-normal text-[#B9B1A1] whitespace-nowrap">
+              <span className="text-[10px] leading-none font-normal text-[#6B6050] whitespace-nowrap">
                 {service.pricePrefix}
               </span>
             )}
-            <span className="text-[13px] leading-none font-semibold tracking-[0.01em] text-[#F0D78C] tabular-nums whitespace-nowrap">
+            <span className="text-[13px] leading-none font-semibold tracking-[0.01em] text-[#8A6314] tabular-nums whitespace-nowrap">
               {service.price}
             </span>
           </div>
@@ -55,7 +55,7 @@ function ServiceCard({
   );
 
   const classes =
-    'group w-full h-full min-h-[126px] px-2 py-3.5 rounded-[16px] dark-surface-card flex flex-col items-center justify-between transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]';
+    'group w-full h-full min-h-[126px] px-2 py-3.5 rounded-[16px] dark-surface-card flex flex-col items-center justify-between transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A87B1E]';
 
   if (!service.href) {
     return (
@@ -102,7 +102,7 @@ export function ServicesSection({
   return (
     <section id="servicos" className="pt-8 pb-7 scroll-mt-6">
       <h2 className="text-center mb-5 leading-[1.15] text-balance">
-        <span className="font-sans text-[18px] font-light tracking-[0.04em] text-[#F7F3EA]">
+        <span className="font-sans text-[18px] font-light tracking-[0.04em] text-[#211B14]">
           {section.titlePrefix}{' '}
         </span>
         <span className="font-serif italic text-[30px] font-medium tracking-[0.02em] gold-text-gradient">
@@ -128,10 +128,10 @@ export function ServicesSection({
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveCategory(tab.id)}
-              className={`shrink-0 whitespace-nowrap min-h-[36px] px-3.5 rounded-full text-[12px] tracking-[0.02em] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
+              className={`shrink-0 whitespace-nowrap min-h-[36px] px-3.5 rounded-full text-[12px] tracking-[0.02em] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A87B1E] ${
                 isActive
-                  ? 'gold-button text-[#0B0907] font-semibold'
-                  : 'dark-surface-card text-[#D4CCBC] font-medium hover:text-[#F7F3EA]'
+                  ? 'gold-button text-[#1C1508] font-semibold'
+                  : 'dark-surface-card text-[#5C5244] font-medium hover:text-[#211B14]'
               }`}
             >
               {tab.label}
@@ -159,9 +159,9 @@ export function ServicesSection({
                 </h3>
                 <span
                   aria-hidden="true"
-                  className="flex-1 h-px bg-[#D4AF37]/18"
+                  className="flex-1 h-px bg-[#B88D2E]/24"
                 />
-                <span className="text-[11px] font-normal text-[#A8A090] tabular-nums whitespace-nowrap shrink-0">
+                <span className="text-[11px] font-normal text-[#6F6454] tabular-nums whitespace-nowrap shrink-0">
                   {categoryItems.length}{' '}
                   {categoryItems.length === 1 ? 'opção' : 'opções'}
                 </span>

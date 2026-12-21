@@ -230,20 +230,12 @@ export const siteConfig: JanaMakeupConfig = {
         href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20formanda%20premium%20(R%24%20230).',
       },
       {
-        id: 'srv-6',
-        category: 'maquiagens',
-        icon: 'brush',
-        label: 'Make pro dia a dia',
-        price: 'R$ 60',
-        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20pro%20dia%20a%20dia%20(R%24%2060).',
-      },
-      {
         id: 'srv-7',
         category: 'maquiagens',
         icon: 'palette',
         label: 'Make natural soft',
-        price: 'R$ 70',
-        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20natural%20soft%20(R%24%2070).',
+        price: 'R$ 100,00',
+        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20natural%20soft%20(R%24%20100%2C00).',
       },
       {
         id: 'srv-8',
@@ -414,8 +406,8 @@ export const siteConfig: JanaMakeupConfig = {
     enabled: true,
     label: 'WhatsApp',
     href: 'https://wa.me/558694399057',
-    backgroundColor: '#D4AF37',
-    iconColor: '#0A0907',
+    backgroundColor: '#C99D36',
+    iconColor: '#1C1508',
     icon: 'whatsapp',
   },
 };

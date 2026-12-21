@@ -15,7 +15,7 @@ function SectionDivider() {
   return (
     <div
       aria-hidden="true"
-      className="w-full h-px bg-gradient-to-r from-transparent via-[#D4AF37]/25 to-transparent"
+      className="w-full h-px bg-gradient-to-r from-transparent via-[#B88D2E]/30 to-transparent"
     />
   );
 }
@@ -44,15 +44,15 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen w-full bg-[#050504] text-[#F7F3EA] overflow-x-hidden">
-      {/* Iluminação ambiente dourada de fundo (sutil no mobile e elegante no desktop) */}
+    <div className="relative min-h-screen w-full bg-[#FAF8F4] text-[#211B14] overflow-x-hidden">
+      {/* Iluminação ambiente dourada suave sobre fundo branco porcelana */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(212,175,55,0.14)_0%,rgba(212,175,55,0.03)_34%,rgba(5,5,4,0)_62%)]"
+        className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(201,157,54,0.14)_0%,rgba(201,157,54,0.04)_36%,rgba(250,248,244,0)_64%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_50%_88%,rgba(184,146,58,0.09)_0%,rgba(5,5,4,0)_52%)]"
+        className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_50%_92%,rgba(184,141,46,0.10)_0%,rgba(250,248,244,0)_54%)]"
       />
 
       {/* Coluna vertical principal priorizando fielmente a experiência mobile */}
@@ -91,7 +91,7 @@ export default function App() {
           <div className="font-serif text-[20px] font-medium tracking-[0.06em] gold-text-gradient">
             {siteConfig.footer.brandName}
           </div>
-          <p className="text-[11.5px] tracking-[0.02em] text-[#9E9687]">
+          <p className="text-[11.5px] tracking-[0.02em] text-[#6F6454]">
             {siteConfig.footer.copyright}
           </p>
         </footer>
@@ -114,7 +114,7 @@ export default function App() {
         }`}
       >
         {notice && (
-          <div className="rounded-[14px] border border-[#D4AF37]/30 bg-[#14120E]/95 backdrop-blur-md px-4 py-2.5 text-center text-[12.5px] leading-[1.4] text-[#F2EBDC] shadow-[0_12px_30px_rgba(0,0,0,0.6)]">
+          <div className="rounded-[14px] border border-[#B88D2E]/35 bg-white/95 backdrop-blur-md px-4 py-2.5 text-center text-[12.5px] leading-[1.4] text-[#211B14] shadow-[0_12px_30px_rgba(124,87,16,0.18)]">
             {notice}
           </div>
         )}

@@ -17,7 +17,7 @@ export function ImportantNoticesSection({
         id="avisos-importantes-heading"
         className="text-center mb-5 leading-[1.15] text-balance"
       >
-        <span className="font-sans text-[18px] font-light tracking-[0.04em] text-[#F7F3EA]">
+        <span className="font-sans text-[18px] font-light tracking-[0.04em] text-[#211B14]">
           {section.titlePrefix}{' '}
         </span>
         <span className="font-serif italic text-[30px] font-medium tracking-[0.02em] gold-text-gradient">
@@ -25,17 +25,17 @@ export function ImportantNoticesSection({
         </span>
       </h2>
 
-      <div className="rounded-[22px] border border-[#D4AF37]/18 bg-[#100E0B]/95 px-5 py-2 shadow-[inset_0_1px_0_rgba(255,244,214,0.04)]">
-        <dl className="divide-y divide-[#D4AF37]/12">
+      <div className="rounded-[22px] border border-[#B88D2E]/24 bg-white px-5 py-2 shadow-[0_10px_28px_-14px_rgba(124,87,16,0.16)]">
+        <dl className="divide-y divide-[#B88D2E]/16">
           {section.items.map((item, index) => (
             <div key={item.id} className="py-4">
-              <dt className="flex items-baseline gap-2.5 text-[14px] font-medium tracking-[0.01em] text-[#F0D78C]">
-                <span className="text-[11px] font-medium tabular-nums text-[#B8923A]">
+              <dt className="flex items-baseline gap-2.5 text-[14px] font-semibold tracking-[0.01em] text-[#8A6314]">
+                <span className="text-[11px] font-semibold tabular-nums text-[#A87B1E]">
                   {String(index + 1).padStart(2, '0')}.
                 </span>
                 <span>{item.title}</span>
               </dt>
-              <dd className="mt-1.5 pl-6 text-[13px] leading-[1.6] font-light text-[#CBC3B4] tabular-nums">
+              <dd className="mt-1.5 pl-6 text-[13px] leading-[1.6] font-normal text-[#52493D] tabular-nums">
                 {item.description}
               </dd>
             </div>

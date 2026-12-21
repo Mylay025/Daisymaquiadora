@@ -15,7 +15,7 @@ export function FloatingContactButton({
   }
 
   const buttonClasses =
-    'fixed bottom-5 right-5 z-40 w-[56px] h-[56px] rounded-full flex items-center justify-center shadow-[0_12px_28px_-6px_rgba(212,175,55,0.48)] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5E1A4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050504]';
+    'fixed bottom-5 right-5 z-40 w-[56px] h-[56px] rounded-full flex items-center justify-center shadow-[0_12px_26px_-6px_rgba(154,110,24,0.46)] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A6E18] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F4]';
 
   const buttonStyle = {
     backgroundColor: config.backgroundColor,
