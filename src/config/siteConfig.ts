@@ -120,7 +120,7 @@ export interface JanaMakeupConfig {
 export const siteConfig: JanaMakeupConfig = {
   brand: {
     name: 'Daisy Pamplona',
-    subtitle: 'maquiadora profissional com atendimento a domicilio',
+    subtitle: 'maquiadora e penteadista profissional com atendimento a domicilio',
     artistPhotoUrl: '/assets/aistudio/maquiadora_35c3e95a.png',
     logoUrl: '',
     monogram: 'JM',
