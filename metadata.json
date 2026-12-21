@@ -1,0 +1,6 @@
+{
+  "name": "Jana Makeup",
+  "description": "Landing page oficial da maquiadora Jana Makeup com agendamento, serviços, produções e localização.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

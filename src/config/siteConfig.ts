@@ -1,0 +1,364 @@
+export type HighlightIconName =
+  | 'sparkles'
+  | 'instagram'
+  | 'message-circle'
+  | 'star'
+  | 'bookmark'
+  | 'map-pin'
+  | 'calendar'
+  | 'info'
+  | 'receipt';
+
+export type ServiceIconName =
+  | 'brush'
+  | 'sparkles'
+  | 'eye'
+  | 'palette'
+  | 'heart'
+  | 'crown';
+
+export interface CategoryLink {
+  id: string;
+  label: string;
+  href: string;
+}
+
+export interface HighlightCardItem {
+  id: string;
+  icon: HighlightIconName;
+  title: string;
+  description: string;
+  href: string;
+}
+
+export interface ServiceGridItem {
+  id: string;
+  icon: ServiceIconName;
+  label: string;
+  price?: string;
+  href: string;
+}
+
+export interface ProductionItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  imageUrl: string;
+  postUrl: string;
+}
+
+export interface FloatingContactConfig {
+  enabled: boolean;
+  label: string;
+  href: string;
+  backgroundColor: string;
+  iconColor: string;
+  icon: 'whatsapp' | 'message-circle' | 'phone' | 'calendar' | 'instagram';
+}
+
+export interface NoticeItem {
+  id: string;
+  title: string;
+  description: string;
+}
+
+export interface JanaMakeupConfig {
+  brand: {
+    name: string;
+    subtitle: string;
+    artistPhotoUrl: string;
+    logoUrl: string;
+    monogram: string;
+  };
+  categories: CategoryLink[];
+  booking: {
+    title: string;
+    subtitle: string;
+    href: string;
+  };
+  highlights: HighlightCardItem[];
+  servicesSection: {
+    titlePrefix: string;
+    titleHighlight: string;
+    items: ServiceGridItem[];
+  };
+  productionsSection: {
+    titlePrefix: string;
+    titleHighlight: string;
+    viewAllLabel: string;
+    viewAllHref: string;
+    items: ProductionItem[];
+  };
+  locationSection: {
+    titlePrefix: string;
+    titleHighlight: string;
+    studioPhotoUrl: string;
+    studioPhotoCaption: string;
+    mapEmbedUrl: string;
+    addressLabel: string;
+    addressValue: string;
+    directionsLabel: string;
+    directionsHref: string;
+  };
+  noticesSection: {
+    titlePrefix: string;
+    titleHighlight: string;
+    items: NoticeItem[];
+  };
+  footer: {
+    brandName: string;
+    copyright: string;
+  };
+  floatingContact: FloatingContactConfig;
+}
+
+/**
+ * Arquivo central de configuração da Jana Makeup.
+ * Substitua os campos vazios ("") e textos neutros pelos dados,
+ * fotos, links e endereço oficiais assim que estiverem definidos.
+ */
+export const siteConfig: JanaMakeupConfig = {
+  brand: {
+    name: 'Daisy Pamplona',
+    subtitle: 'maquiadora profissional com atendimento a domicilio',
+    artistPhotoUrl: '/assets/aistudio/maquiadora_35c3e95a.png',
+    logoUrl: '',
+    monogram: 'JM',
+  },
+
+  categories: [],
+
+  booking: {
+    title: 'Agendar meu horário',
+    subtitle: 'Atendimento pelo WhatsApp',
+    href: 'https://wa.me/558694399057',
+  },
+
+  highlights: [
+    {
+      id: 'destaque-1',
+      icon: 'sparkles',
+      title: 'Minhas produções',
+      description: 'Confira os trabalhos realizados',
+      href: '#producoes',
+    },
+    {
+      id: 'destaque-2',
+      icon: 'receipt',
+      title: 'Tabela de preços',
+      description: 'Consulte serviços e valores',
+      href: '#servicos',
+    },
+    {
+      id: 'destaque-3',
+      icon: 'instagram',
+      title: 'Instagram oficial',
+      description: 'Acompanhe novidades e bastidores',
+      href: 'https://www.instagram.com/atelierdaisypamplona?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw==',
+    },
+    {
+      id: 'destaque-4',
+      icon: 'info',
+      title: 'Avisos importantes',
+      description: 'Políticas de agendamento e atendimento',
+      href: '#avisos-importantes',
+    },
+  ],
+
+  servicesSection: {
+    titlePrefix: 'Nossos',
+    titleHighlight: 'serviços',
+    items: [
+      {
+        id: 'srv-1',
+        icon: 'heart',
+        label: 'Noiva civil',
+        price: 'R$ 250',
+        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Noiva%20civil%20(R%24%20250).',
+      },
+      {
+        id: 'srv-2',
+        icon: 'sparkles',
+        label: 'Noiva ar livre',
+        price: 'R$ 350',
+        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Noiva%20ar%20livre%20(R%24%20350).',
+      },
+      {
+        id: 'srv-3',
+        icon: 'crown',
+        label: 'Noiva clássica',
+        price: 'R$ 450',
+        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Noiva%20cl%C3%A1ssica%20(R%24%20450).',
+      },
+      {
+        id: 'srv-4',
+        icon: 'crown',
+        label: 'Make formanda clássica',
+        price: 'R$ 180',
+        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20formanda%20cl%C3%A1ssica%20(R%24%20180).',
+      },
+      {
+        id: 'srv-5',
+        icon: 'sparkles',
+        label: 'Make formanda premium',
+        price: 'R$ 230',
+        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20formanda%20premium%20(R%24%20230).',
+      },
+      {
+        id: 'srv-6',
+        icon: 'brush',
+        label: 'Make pro dia a dia',
+        price: 'R$ 60',
+        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20pro%20dia%20a%20dia%20(R%24%2060).',
+      },
+      {
+        id: 'srv-7',
+        icon: 'palette',
+        label: 'Make natural soft',
+        price: 'R$ 70',
+        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20natural%20soft%20(R%24%2070).',
+      },
+      {
+        id: 'srv-8',
+        icon: 'sparkles',
+        label: 'Make glow',
+        price: 'R$ 180',
+        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20glow%20(R%24%20180).',
+      },
+      {
+        id: 'srv-9',
+        icon: 'brush',
+        label: 'Make soft glam',
+        price: 'R$ 160',
+        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20soft%20glam%20(R%24%20160).',
+      },
+      {
+        id: 'srv-10',
+        icon: 'eye',
+        label: 'Make social noturna',
+        price: 'R$ 130',
+        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20social%20noturna%20(R%24%20130).',
+      },
+      {
+        id: 'srv-11',
+        icon: 'eye',
+        label: 'Make social olho marrom',
+        price: 'R$ 150',
+        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20social%20olho%20marrom%20(R%24%20150).',
+      },
+    ],
+  },
+
+  productionsSection: {
+    titlePrefix: 'Minhas',
+    titleHighlight: 'produções',
+    viewAllLabel: 'Ver todos',
+    viewAllHref: 'https://www.instagram.com/atelierdaisypamplona?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw==',
+    items: [
+      {
+        id: 'prod-1',
+        title: 'Produção 01',
+        subtitle: 'Ver no Instagram',
+        imageUrl: '/assets/aistudio/produ__o__1_da3ccdbc.png',
+        postUrl: 'https://www.instagram.com/p/DWSUG1mFBUK/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+      },
+      {
+        id: 'prod-2',
+        title: 'Produção 02',
+        subtitle: 'Ver no Instagram',
+        imageUrl: '/assets/aistudio/produ__o_2_5d01fa0b.png',
+        postUrl: 'https://www.instagram.com/p/DWH5QydCYSR/?utm_source=ig_web_copy_link&gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+      },
+      {
+        id: 'prod-3',
+        title: 'Produção 03',
+        subtitle: 'Ver no Instagram',
+        imageUrl: '/assets/aistudio/produ__o_3_51d3afd1.png',
+        postUrl: 'https://www.instagram.com/p/DV6icIYDjNw/?utm_source=ig_web_copy_link&knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+      },
+      {
+        id: 'prod-4',
+        title: 'Produção 04',
+        subtitle: 'Ver no Instagram',
+        imageUrl: '/assets/aistudio/produ__o_4_0fb49813.png',
+        postUrl: 'https://www.instagram.com/p/Dgnn46AmXQ_/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+      },
+      {
+        id: 'prod-5',
+        title: 'Produção 05',
+        subtitle: 'Ver no Instagram',
+        imageUrl: '/assets/aistudio/produ__o_5_c25f8380.png',
+        postUrl: 'https://www.instagram.com/p/DZnDvyYEW-s/?utm_source=ig_web_copy_link&knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+      },
+      {
+        id: 'prod-6',
+        title: 'Produção 06',
+        subtitle: 'Ver no Instagram',
+        imageUrl: '/assets/aistudio/produ__o_6_7836e469.png',
+        postUrl: 'https://www.instagram.com/p/DgNxXidFmzG/?utm_source=ig_web_copy_link&bqrl=NTc4MTIwNjQ2YQ==',
+      },
+    ],
+  },
+
+  locationSection: {
+    titlePrefix: 'Venha nos',
+    titleHighlight: 'visitar',
+    studioPhotoUrl: '',
+    studioPhotoCaption: 'Foto do ambiente a inserir',
+    mapEmbedUrl: '',
+    addressLabel: 'Endereço',
+    addressValue: 'Endereço oficial a definir',
+    directionsLabel: 'Como chegar',
+    directionsHref: '',
+  },
+
+  noticesSection: {
+    titlePrefix: 'Avisos',
+    titleHighlight: 'importantes',
+    items: [
+      {
+        id: 'aviso-sinal',
+        title: 'Sinal de agendamento',
+        description:
+          'O horário será reservado após o pagamento do sinal de 30% do valor total. O valor será descontado do total do procedimento.',
+      },
+      {
+        id: 'aviso-acompanhantes',
+        title: 'Acompanhantes',
+        description:
+          'Para maior conforto e organização do espaço, não é permitida a presença de acompanhantes.',
+      },
+      {
+        id: 'aviso-horario',
+        title: 'Horário de atendimento',
+        description: 'Atendo somente com horários marcados.',
+      },
+      {
+        id: 'aviso-atrasos',
+        title: 'Atrasos',
+        description:
+          'Atrasos poderão gerar uma taxa adicional de R$ 15,00 e comprometer o tempo do atendimento.',
+      },
+      {
+        id: 'aviso-desistencia',
+        title: 'Desistência',
+        description:
+          'Em caso de desistência, o valor pago no momento de fechamento do horário não será devolvido.',
+      },
+    ],
+  },
+
+  footer: {
+    brandName: 'Daisy Pamplona',
+    copyright: '© 2026 Jana Makeup · Todos os direitos reservados',
+  },
+
+  floatingContact: {
+    enabled: true,
+    label: 'WhatsApp',
+    href: 'https://wa.me/558694399057',
+    backgroundColor: '#D4AF37',
+    iconColor: '#0A0907',
+    icon: 'whatsapp',
+  },
+};
