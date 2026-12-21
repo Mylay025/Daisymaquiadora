@@ -1,6 +1,9 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
-import type { JanaMakeupConfig, ServiceGridItem } from '../config/siteConfig';
+import type {
+  JanaMakeupConfig,
+  ServiceCategoryId,
+  ServiceGridItem,
+} from '../config/siteConfig';
 import { ServiceIcon } from './BrandIcons';
 
 interface ServicesSectionProps {
@@ -8,7 +11,7 @@ interface ServicesSectionProps {
   onUnconfiguredClick: (label: string) => void;
 }
 
-const INITIAL_VISIBLE_COUNT = 9; // Grade de 3 colunas x 3 linhas
+type CategoryFilter = 'todos' | ServiceCategoryId;
 
 function ServiceCard({
   service,
@@ -36,9 +39,16 @@ function ServiceCard({
             aria-hidden="true"
             className="w-7 h-px bg-[#D4AF37]/22 my-2 shrink-0"
           />
-          <span className="text-[13.5px] leading-none font-semibold tracking-[0.01em] text-[#F0D78C] tabular-nums whitespace-nowrap shrink-0">
-            {service.price}
-          </span>
+          <div className="flex flex-col items-center gap-0.5 shrink-0">
+            {service.pricePrefix && (
+              <span className="text-[10px] leading-none font-normal text-[#B9B1A1] whitespace-nowrap">
+                {service.pricePrefix}
+              </span>
+            )}
+            <span className="text-[13px] leading-none font-semibold tracking-[0.01em] text-[#F0D78C] tabular-nums whitespace-nowrap">
+              {service.price}
+            </span>
+          </div>
         </>
       )}
     </>
@@ -65,7 +75,11 @@ function ServiceCard({
       target={isExternalHref(service.href) ? '_blank' : undefined}
       rel={isExternalHref(service.href) ? 'noopener noreferrer' : undefined}
       aria-label={
-        service.price ? `${service.label} — ${service.price}` : service.label
+        service.price
+          ? `${service.label} — ${
+              service.pricePrefix ? `${service.pricePrefix} ` : ''
+            }${service.price}`
+          : service.label
       }
       className={classes}
     >
@@ -78,15 +92,16 @@ export function ServicesSection({
   section,
   onUnconfiguredClick,
 }: ServicesSectionProps) {
-  const [showAll, setShowAll] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<CategoryFilter>('todos');
 
-  const primaryItems = section.items.slice(0, INITIAL_VISIBLE_COUNT);
-  const extraItems = section.items.slice(INITIAL_VISIBLE_COUNT);
-  const hasExtra = extraItems.length > 0;
+  const visibleCategories =
+    activeCategory === 'todos'
+      ? section.categories
+      : section.categories.filter((cat) => cat.id === activeCategory);
 
   return (
     <section id="servicos" className="pt-8 pb-7 scroll-mt-6">
-      <h2 className="text-center mb-6 leading-[1.15] text-balance">
+      <h2 className="text-center mb-5 leading-[1.15] text-balance">
         <span className="font-sans text-[18px] font-light tracking-[0.04em] text-[#F7F3EA]">
           {section.titlePrefix}{' '}
         </span>
@@ -95,54 +110,93 @@ export function ServicesSection({
         </span>
       </h2>
 
-      {/* Grade principal: 3 colunas x 3 linhas */}
-      <div className="grid grid-cols-3 gap-2.5 items-stretch">
-        {primaryItems.map((service) => (
-          <ServiceCard
-            key={service.id}
-            service={service}
-            onUnconfiguredClick={onUnconfiguredClick}
-          />
-        ))}
+      {/* Filtro interativo de categorias */}
+      <div
+        role="tablist"
+        aria-label="Filtrar serviços por categoria"
+        className="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-5 px-5 pb-1 mb-6"
+      >
+        {[
+          { id: 'todos' as const, label: 'Todos' },
+          ...section.categories,
+        ].map((tab) => {
+          const isActive = activeCategory === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setActiveCategory(tab.id)}
+              className={`shrink-0 whitespace-nowrap min-h-[36px] px-3.5 rounded-full text-[12px] tracking-[0.02em] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
+                isActive
+                  ? 'gold-button text-[#0B0907] font-semibold'
+                  : 'dark-surface-card text-[#D4CCBC] font-medium hover:text-[#F7F3EA]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
       </div>
 
-      {/* Itens adicionais centralizados quando expandido */}
-      {hasExtra && showAll && (
-        <div className="mt-2.5 flex justify-center gap-2.5 items-stretch">
-          {extraItems.map((service) => (
-            <div key={service.id} className="w-[calc((100%-1.25rem)/3)] flex">
-              <ServiceCard
-                service={service}
-                onUnconfiguredClick={onUnconfiguredClick}
-              />
-            </div>
-          ))}
-        </div>
-      )}
+      {/* Blocos organizados por categoria */}
+      <div className="flex flex-col gap-7">
+        {visibleCategories.map((category) => {
+          const categoryItems = section.items.filter(
+            (item) => item.category === category.id,
+          );
+          if (categoryItems.length === 0) return null;
 
-      {hasExtra && (
-        <div className="mt-4 flex justify-center">
-          <button
-            type="button"
-            onClick={() => setShowAll((prev) => !prev)}
-            aria-expanded={showAll}
-            className="min-h-[40px] px-5 rounded-full dark-surface-card inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#E6C976] hover:text-[#F5E1A4] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
-          >
-            <span>
-              {showAll
-                ? 'Mostrar menos'
-                : `Ver mais ${extraItems.length} ${
-                    extraItems.length === 1 ? 'serviço' : 'serviços'
-                  }`}
-            </span>
-            {showAll ? (
-              <ChevronUp className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
-            ) : (
-              <ChevronDown className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
-            )}
-          </button>
-        </div>
-      )}
+          const useFullGrid = categoryItems.length % 3 === 0;
+
+          return (
+            <div key={category.id}>
+              {/* Cabeçalho discreto da categoria */}
+              <div className="flex items-center gap-3 mb-3.5">
+                <h3 className="font-serif italic text-[22px] leading-none font-medium tracking-[0.02em] gold-text-gradient whitespace-nowrap shrink-0">
+                  {category.label}
+                </h3>
+                <span
+                  aria-hidden="true"
+                  className="flex-1 h-px bg-[#D4AF37]/18"
+                />
+                <span className="text-[11px] font-normal text-[#A8A090] tabular-nums whitespace-nowrap shrink-0">
+                  {categoryItems.length}{' '}
+                  {categoryItems.length === 1 ? 'opção' : 'opções'}
+                </span>
+              </div>
+
+              {/* Grade de 3 colunas (centralizando linhas com menos de 3 cards) */}
+              {useFullGrid ? (
+                <div className="grid grid-cols-3 gap-2.5 items-stretch">
+                  {categoryItems.map((service) => (
+                    <ServiceCard
+                      key={service.id}
+                      service={service}
+                      onUnconfiguredClick={onUnconfiguredClick}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="flex flex-wrap justify-center gap-2.5 items-stretch">
+                  {categoryItems.map((service) => (
+                    <div
+                      key={service.id}
+                      className="w-[calc((100%-1.25rem)/3)] flex"
+                    >
+                      <ServiceCard
+                        service={service}
+                        onUnconfiguredClick={onUnconfiguredClick}
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
     </section>
   );
 }

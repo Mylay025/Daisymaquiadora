@@ -31,10 +31,23 @@ export interface HighlightCardItem {
   href: string;
 }
 
+export type ServiceCategoryId =
+  | 'noivas'
+  | 'formandas'
+  | 'maquiagens'
+  | 'penteados';
+
+export interface ServiceCategory {
+  id: ServiceCategoryId;
+  label: string;
+}
+
 export interface ServiceGridItem {
   id: string;
+  category: ServiceCategoryId;
   icon: ServiceIconName;
   label: string;
+  pricePrefix?: string;
   price?: string;
   href: string;
 }
@@ -80,6 +93,7 @@ export interface JanaMakeupConfig {
   servicesSection: {
     titlePrefix: string;
     titleHighlight: string;
+    categories: ServiceCategory[];
     items: ServiceGridItem[];
   };
   productionsSection: {
@@ -168,9 +182,16 @@ export const siteConfig: JanaMakeupConfig = {
   servicesSection: {
     titlePrefix: 'Nossos',
     titleHighlight: 'serviços',
+    categories: [
+      { id: 'noivas', label: 'Noivas' },
+      { id: 'formandas', label: 'Formandas' },
+      { id: 'maquiagens', label: 'Maquiagens' },
+      { id: 'penteados', label: 'Penteados' },
+    ],
     items: [
       {
         id: 'srv-1',
+        category: 'noivas',
         icon: 'heart',
         label: 'Noiva civil',
         price: 'R$ 250',
@@ -178,6 +199,7 @@ export const siteConfig: JanaMakeupConfig = {
       },
       {
         id: 'srv-2',
+        category: 'noivas',
         icon: 'sparkles',
         label: 'Noiva ar livre',
         price: 'R$ 350',
@@ -185,6 +207,7 @@ export const siteConfig: JanaMakeupConfig = {
       },
       {
         id: 'srv-3',
+        category: 'noivas',
         icon: 'crown',
         label: 'Noiva clássica',
         price: 'R$ 450',
@@ -192,6 +215,7 @@ export const siteConfig: JanaMakeupConfig = {
       },
       {
         id: 'srv-4',
+        category: 'formandas',
         icon: 'crown',
         label: 'Make formanda clássica',
         price: 'R$ 180',
@@ -199,6 +223,7 @@ export const siteConfig: JanaMakeupConfig = {
       },
       {
         id: 'srv-5',
+        category: 'formandas',
         icon: 'sparkles',
         label: 'Make formanda premium',
         price: 'R$ 230',
@@ -206,6 +231,7 @@ export const siteConfig: JanaMakeupConfig = {
       },
       {
         id: 'srv-6',
+        category: 'maquiagens',
         icon: 'brush',
         label: 'Make pro dia a dia',
         price: 'R$ 60',
@@ -213,6 +239,7 @@ export const siteConfig: JanaMakeupConfig = {
       },
       {
         id: 'srv-7',
+        category: 'maquiagens',
         icon: 'palette',
         label: 'Make natural soft',
         price: 'R$ 70',
@@ -220,6 +247,7 @@ export const siteConfig: JanaMakeupConfig = {
       },
       {
         id: 'srv-8',
+        category: 'maquiagens',
         icon: 'sparkles',
         label: 'Make glow',
         price: 'R$ 180',
@@ -227,6 +255,7 @@ export const siteConfig: JanaMakeupConfig = {
       },
       {
         id: 'srv-9',
+        category: 'maquiagens',
         icon: 'brush',
         label: 'Make soft glam',
         price: 'R$ 160',
@@ -234,6 +263,7 @@ export const siteConfig: JanaMakeupConfig = {
       },
       {
         id: 'srv-10',
+        category: 'maquiagens',
         icon: 'eye',
         label: 'Make social noturna',
         price: 'R$ 130',
@@ -241,10 +271,37 @@ export const siteConfig: JanaMakeupConfig = {
       },
       {
         id: 'srv-11',
+        category: 'maquiagens',
         icon: 'eye',
         label: 'Make social olho marrom',
         price: 'R$ 150',
         href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20social%20olho%20marrom%20(R%24%20150).',
+      },
+      {
+        id: 'srv-12',
+        category: 'penteados',
+        icon: 'crown',
+        label: 'Penteado Social',
+        pricePrefix: 'A partir de',
+        price: 'R$ 150,00',
+        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Penteado%20Social%20(a%20partir%20de%20R%24%20150%2C00).',
+      },
+      {
+        id: 'srv-13',
+        category: 'penteados',
+        icon: 'sparkles',
+        label: 'Semi-preso ou Ondas',
+        price: 'R$ 120,00',
+        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Semi-preso%20ou%20Ondas%20(R%24%20120%2C00).',
+      },
+      {
+        id: 'srv-14',
+        category: 'penteados',
+        icon: 'brush',
+        label: 'Escova Modelada ou Ondas',
+        pricePrefix: 'A partir de',
+        price: 'R$ 80,00',
+        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Escova%20Modelada%20ou%20Ondas%20(a%20partir%20de%20R%24%2080%2C00).',
       },
     ],
   },
