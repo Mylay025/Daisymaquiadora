@@ -50,6 +50,7 @@ export interface ServiceGridItem {
   label: string;
   pricePrefix?: string;
   price?: string;
+  duration?: string;
   href: string;
 }
 
@@ -234,6 +235,7 @@ export const siteConfig: JanaMakeupConfig = {
         icon: 'heart',
         label: 'Noiva civil',
         price: 'R$ 250',
+        duration: '1h30',
         href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Noiva%20civil%20(R%24%20250).',
       },
       {
@@ -242,6 +244,7 @@ export const siteConfig: JanaMakeupConfig = {
         icon: 'sparkles',
         label: 'Noiva ar livre',
         price: 'R$ 350',
+        duration: '2h',
         href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Noiva%20ar%20livre%20(R%24%20350).',
       },
       {
@@ -250,6 +253,7 @@ export const siteConfig: JanaMakeupConfig = {
         icon: 'crown',
         label: 'Noiva clássica',
         price: 'R$ 450',
+        duration: '2h30',
         href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Noiva%20cl%C3%A1ssica%20(R%24%20450).',
       },
       {
@@ -258,6 +262,7 @@ export const siteConfig: JanaMakeupConfig = {
         icon: 'crown',
         label: 'Make formanda clássica',
         price: 'R$ 180',
+        duration: '1h30',
         href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20formanda%20cl%C3%A1ssica%20(R%24%20180).',
       },
       {
@@ -266,6 +271,7 @@ export const siteConfig: JanaMakeupConfig = {
         icon: 'sparkles',
         label: 'Make formanda premium',
         price: 'R$ 230',
+        duration: '2h',
         href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20formanda%20premium%20(R%24%20230).',
       },
       {
@@ -274,6 +280,7 @@ export const siteConfig: JanaMakeupConfig = {
         icon: 'palette',
         label: 'Make natural soft',
         price: 'R$ 100,00',
+        duration: '1h',
         href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20natural%20soft%20(R%24%20100%2C00).',
       },
       {
@@ -282,6 +289,7 @@ export const siteConfig: JanaMakeupConfig = {
         icon: 'sparkles',
         label: 'Make glow',
         price: 'R$ 180',
+        duration: '1h30',
         href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20glow%20(R%24%20180).',
       },
       {
@@ -290,6 +298,7 @@ export const siteConfig: JanaMakeupConfig = {
         icon: 'brush',
         label: 'Make soft glam',
         price: 'R$ 160',
+        duration: '1h',
         href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20soft%20glam%20(R%24%20160).',
       },
       {
@@ -298,6 +307,7 @@ export const siteConfig: JanaMakeupConfig = {
         icon: 'eye',
         label: 'Make social noturna',
         price: 'R$ 130',
+        duration: '1h',
         href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20social%20noturna%20(R%24%20130).',
       },
       {
@@ -306,6 +316,7 @@ export const siteConfig: JanaMakeupConfig = {
         icon: 'eye',
         label: 'Make social olho marrom',
         price: 'R$ 150',
+        duration: '1h30',
         href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Make%20social%20olho%20marrom%20(R%24%20150).',
       },
       {
@@ -315,6 +326,7 @@ export const siteConfig: JanaMakeupConfig = {
         label: 'Penteado Social',
         pricePrefix: 'A partir de',
         price: 'R$ 150,00',
+        duration: '1h30',
         href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Penteado%20Social%20(a%20partir%20de%20R%24%20150%2C00).',
       },
       {
@@ -323,6 +335,7 @@ export const siteConfig: JanaMakeupConfig = {
         icon: 'sparkles',
         label: 'Semi-preso ou Ondas',
         price: 'R$ 120,00',
+        duration: '1h',
         href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Semi-preso%20ou%20Ondas%20(R%24%20120%2C00).',
       },
       {
@@ -332,6 +345,7 @@ export const siteConfig: JanaMakeupConfig = {
         label: 'Escova Modelada ou Ondas',
         pricePrefix: 'A partir de',
         price: 'R$ 80,00',
+        duration: '1h',
         href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Escova%20Modelada%20ou%20Ondas%20(a%20partir%20de%20R%24%2080%2C00).',
       },
       {
@@ -340,6 +354,7 @@ export const siteConfig: JanaMakeupConfig = {
         icon: 'sparkles',
         label: 'Penteado cacheado semi preso',
         price: 'R$ 150,00',
+        duration: '1h',
         href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Penteado%20cacheado%20semi%20preso%20(R%24%20150%2C00).',
       },
       {
@@ -348,6 +363,7 @@ export const siteConfig: JanaMakeupConfig = {
         icon: 'crown',
         label: 'Penteado cacheado',
         price: 'R$ 180,00',
+        duration: '1h',
         href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Penteado%20cacheado%20(R%24%20180%2C00).',
       },
       {
@@ -356,6 +372,7 @@ export const siteConfig: JanaMakeupConfig = {
         icon: 'heart',
         label: 'Penteado cacheado social',
         price: 'R$ 150,00',
+        duration: '1h',
         href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Penteado%20cacheado%20social%20(R%24%20150%2C00).',
       },
       {

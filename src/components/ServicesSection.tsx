@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Clock } from 'lucide-react';
 import type {
   JanaMakeupConfig,
   ServiceCategoryId,
@@ -52,6 +53,17 @@ function ServiceCard({
         </>
       )}
 
+      {service.duration && (
+        <span className="mt-1.5 inline-flex items-center justify-center gap-1 text-[10px] leading-none font-normal text-[#6B6050] tabular-nums whitespace-nowrap shrink-0">
+          <Clock
+            className="w-[10px] h-[10px] text-[#9A6E18] shrink-0"
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+          <span>{service.duration}</span>
+        </span>
+      )}
+
       <span className="mt-2.5 pt-1.5 w-full border-t border-[#B88D2E]/18 text-[9.5px] leading-[1.2] font-medium tracking-[0.01em] text-[#8A6314]/85 group-hover:text-[#6E4D0D] text-center text-balance transition-colors shrink-0">
         Clique para agendar
       </span>
@@ -59,7 +71,7 @@ function ServiceCard({
   );
 
   const classes =
-    'group w-full h-full min-h-[148px] px-2 py-3 rounded-[16px] dark-surface-card flex flex-col items-center justify-between transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A87B1E]';
+    'group w-full h-full min-h-[164px] px-2 py-3 rounded-[16px] dark-surface-card flex flex-col items-center justify-between transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A87B1E]';
 
   if (!service.href) {
     return (
@@ -78,13 +90,16 @@ function ServiceCard({
       href={service.href}
       target={isExternalHref(service.href) ? '_blank' : undefined}
       rel={isExternalHref(service.href) ? 'noopener noreferrer' : undefined}
-      aria-label={
+      aria-label={[
+        service.label,
         service.price
-          ? `${service.label} — ${
-              service.pricePrefix ? `${service.pricePrefix} ` : ''
-            }${service.price}`
-          : service.label
-      }
+          ? `${service.pricePrefix ? `${service.pricePrefix} ` : ''}${service.price}`
+          : '',
+        service.duration ? `duração média ${service.duration}` : '',
+        'clique para agendar',
+      ]
+        .filter(Boolean)
+        .join(' — ')}
       className={classes}
     >
       {inner}
