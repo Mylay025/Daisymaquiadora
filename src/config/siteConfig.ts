@@ -177,6 +177,13 @@ export const siteConfig: JanaMakeupConfig = {
       href: '#servicos',
     },
     {
+      id: 'destaque-feedbacks',
+      icon: 'star',
+      title: 'Feedbacks',
+      description: 'Veja depoimentos de clientes e alunas',
+      href: '#feedbacks',
+    },
+    {
       id: 'destaque-3',
       icon: 'instagram',
       title: 'Instagram oficial',

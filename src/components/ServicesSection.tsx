@@ -51,11 +51,15 @@ function ServiceCard({
           </div>
         </>
       )}
+
+      <span className="mt-2.5 pt-1.5 w-full border-t border-[#B88D2E]/18 text-[9.5px] leading-[1.2] font-medium tracking-[0.01em] text-[#8A6314]/85 group-hover:text-[#6E4D0D] text-center text-balance transition-colors shrink-0">
+        Clique para agendar
+      </span>
     </>
   );
 
   const classes =
-    'group w-full h-full min-h-[126px] px-2 py-3.5 rounded-[16px] dark-surface-card flex flex-col items-center justify-between transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A87B1E]';
+    'group w-full h-full min-h-[148px] px-2 py-3 rounded-[16px] dark-surface-card flex flex-col items-center justify-between transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A87B1E]';
 
   if (!service.href) {
     return (
