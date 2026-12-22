@@ -35,7 +35,8 @@ export type ServiceCategoryId =
   | 'noivas'
   | 'formandas'
   | 'maquiagens'
-  | 'penteados';
+  | 'penteados'
+  | 'cursos';
 
 export interface ServiceCategory {
   id: ServiceCategoryId;
@@ -58,6 +59,12 @@ export interface ProductionItem {
   subtitle: string;
   imageUrl: string;
   postUrl: string;
+}
+
+export interface FeedbackItem {
+  id: string;
+  alt: string;
+  imageUrl: string;
 }
 
 export interface FloatingContactConfig {
@@ -95,6 +102,12 @@ export interface JanaMakeupConfig {
     titleHighlight: string;
     categories: ServiceCategory[];
     items: ServiceGridItem[];
+  };
+  feedbacksSection: {
+    titlePrefix: string;
+    titleHighlight: string;
+    viewAllLabel: string;
+    items: FeedbackItem[];
   };
   productionsSection: {
     titlePrefix: string;
@@ -179,6 +192,24 @@ export const siteConfig: JanaMakeupConfig = {
     },
   ],
 
+  feedbacksSection: {
+    titlePrefix: 'Feedback das',
+    titleHighlight: 'Clientes e Alunas',
+    viewAllLabel: 'Ver todos',
+    items: [
+      { id: 'fb-01', alt: 'Feedback de cliente 01', imageUrl: '/assets/aistudio/feedbac_01_f853df7a.jpeg' },
+      { id: 'fb-02', alt: 'Feedback de cliente 02', imageUrl: '/assets/aistudio/feedbac_02_47b12a10.jpeg' },
+      { id: 'fb-03', alt: 'Feedback de aluna 03', imageUrl: '/assets/aistudio/feedbac_03_aff8676a.jpeg' },
+      { id: 'fb-04', alt: 'Feedback de cliente 04', imageUrl: '/assets/aistudio/feedbac_04_49a77d97.jpeg' },
+      { id: 'fb-05', alt: 'Feedback de cliente 05', imageUrl: '/assets/aistudio/feedbac_05_d608e050.jpeg' },
+      { id: 'fb-06', alt: 'Feedback de cliente 06', imageUrl: '/assets/aistudio/feedbac_06_89bc2c64.jpeg' },
+      { id: 'fb-07', alt: 'Feedback de cliente 07', imageUrl: '/assets/aistudio/feedbac_07_dc41665d.jpeg' },
+      { id: 'fb-08', alt: 'Feedback de cliente 08', imageUrl: '/assets/aistudio/feedbac_08_637de4cc.jpeg' },
+      { id: 'fb-09', alt: 'Feedback de cliente 09', imageUrl: '/assets/aistudio/feedbac_09_71e25fd5.jpeg' },
+      { id: 'fb-10', alt: 'Feedback de noiva 10', imageUrl: '/assets/aistudio/feedbac_10_2fda5a34.jpeg' },
+    ],
+  },
+
   servicesSection: {
     titlePrefix: 'Nossos',
     titleHighlight: 'serviços',
@@ -187,6 +218,7 @@ export const siteConfig: JanaMakeupConfig = {
       { id: 'formandas', label: 'Formandas' },
       { id: 'maquiagens', label: 'Maquiagens' },
       { id: 'penteados', label: 'Penteados' },
+      { id: 'cursos', label: 'Cursos' },
     ],
     items: [
       {
@@ -294,6 +326,38 @@ export const siteConfig: JanaMakeupConfig = {
         pricePrefix: 'A partir de',
         price: 'R$ 80,00',
         href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Escova%20Modelada%20ou%20Ondas%20(a%20partir%20de%20R%24%2080%2C00).',
+      },
+      {
+        id: 'srv-15',
+        category: 'penteados',
+        icon: 'sparkles',
+        label: 'Penteado cacheado semi preso',
+        price: 'R$ 150,00',
+        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Penteado%20cacheado%20semi%20preso%20(R%24%20150%2C00).',
+      },
+      {
+        id: 'srv-16',
+        category: 'penteados',
+        icon: 'crown',
+        label: 'Penteado cacheado',
+        price: 'R$ 180,00',
+        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Penteado%20cacheado%20(R%24%20180%2C00).',
+      },
+      {
+        id: 'srv-17',
+        category: 'penteados',
+        icon: 'heart',
+        label: 'Penteado cacheado social',
+        price: 'R$ 150,00',
+        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Penteado%20cacheado%20social%20(R%24%20150%2C00).',
+      },
+      {
+        id: 'srv-18',
+        category: 'cursos',
+        icon: 'palette',
+        label: 'Curso de automaquiagem',
+        price: 'R$ 350,00',
+        href: 'https://wa.me/558694399057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Curso%20de%20automaquiagem%20(R%24%20350%2C00).',
       },
     ],
   },

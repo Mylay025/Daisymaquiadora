@@ -5,6 +5,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { FloatingContactButton } from './components/FloatingContactButton';
+import { FeedbacksSection } from './components/FeedbacksSection';
 import { HeroHeader } from './components/HeroHeader';
 import { ImportantNoticesSection } from './components/ImportantNoticesSection';
 import { ProductionsSection } from './components/ProductionsSection';
@@ -65,7 +66,12 @@ export default function App() {
 
         <SectionDivider />
 
-        {/* Segunda seção: Nossos serviços (grade 2 x 3) */}
+        {/* Feedback das Clientes e Alunas (acima de Nossos serviços) */}
+        <FeedbacksSection section={siteConfig.feedbacksSection} />
+
+        <SectionDivider />
+
+        {/* Nossos serviços (organizados por categoria) */}
         <ServicesSection
           section={siteConfig.servicesSection}
           onUnconfiguredClick={handleUnconfiguredClick}
